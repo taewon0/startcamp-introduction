@@ -64,8 +64,8 @@ window.App = { lang: store.get('language', 'ko'), t(k) { return I18N[this.lang]?
       const open = links.classList.toggle('open');
       e.currentTarget.setAttribute('aria-expanded', open);
     });
-    const file = location.pathname.split('/').pop() || 'index.html';
-    document.querySelector(`.links a[href="${file}"]`)?.classList.add('active');
+    const page = document.body.dataset.page;
+    document.querySelector(`.links a[data-page="${page}"]`)?.classList.add('active');
     const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('visible')), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   });

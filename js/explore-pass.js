@@ -32,7 +32,6 @@
     setTimeout(()=>{earn('english');render()},0);
   });
   addEventListener('guestbook-entry-created',()=>earn('guestbook'));
-  const file=location.pathname.split('/').pop()||'index.html';
-  const pageMission=file==='goals.html'?'goals':file==='career.html'?'career':'home';
+  const pageMission=document.body.dataset.page||'home';
   document.addEventListener('DOMContentLoaded',()=>{earn(pageMission);render()});
 })();
