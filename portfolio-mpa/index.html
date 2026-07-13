@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>자기소개</title>
+  <script>try { const t = JSON.parse(localStorage.getItem('theme')); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.classList.add('dark') } catch { }</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/explore-pass.css">
+  <style>
+    /* 홈 페이지 섹션과 카드 사이에 여유 있는 호흡을 제공합니다. */
+    .home-section {
+      padding-top: 150px;
+      padding-bottom: 150px;
+    }
+
+    .home-section .grid {
+      gap: 30px;
+    }
+
+    .home-section .title {
+      margin-bottom: 56px;
+    }
+
+    .tmi {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin: 0;
+      transition: .25s;
+    }
+
+    .card[aria-expanded="true"] .tmi {
+      max-height: 100px;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    /* 펼친 취미 카드만 높이가 늘어나도록 같은 행의 높이 동기화를 해제합니다. */
+    #hobbies { align-items: start; }
+
+    /* 첫 화면: 사진과 정보를 하나의 프로필 레이아웃으로 연결합니다. */
+    .profile-hero {
+      min-height: 100vh;
+      padding: 130px 0 80px;
+      text-align: left;
+    }
+
+    .profile-hero::before {
+      display: none;
+    }
+
+    /* 각 콘텐츠를 토스 스타일의 은은한 전체 폭 배경으로 구분합니다. */
+    .section-band { background: var(--section-bg); box-shadow: 0 0 0 100vmax var(--section-bg); clip-path: inset(0 -100vmax); }
+    #about { --section-bg: #f7f9fc; }
+    #birthday { --section-bg: #eef6ff; }
+    #personality { --section-bg: #f8f6ff; }
+    #hobby { --section-bg: #f2f9f7; }
+    #guestbook { --section-bg: #f7f8fa; }
+    .dark #about { --section-bg: #101318; }
+    .dark #birthday { --section-bg: #121923; }
+    .dark #personality { --section-bg: #171522; }
+    .dark #hobby { --section-bg: #111c1a; }
+    .dark #guestbook { --section-bg: #15191f; }
+
+    .profile-hero .profile-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: clamp(42px, 6vw, 82px);
+      align-items: center;
+      width: 100%;
+    }
+
+    .profile-photo-wrap { position: relative; }
+    .profile-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 12% -10% -8% 14%;
+      border-radius: 48% 52% 42% 58%;
+      background: linear-gradient(145deg, #3182f6, #8bbcff);
+      opacity: .22;
+      transform: rotate(7deg);
+    }
+
+    .profile-photo {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 42px;
+      background: linear-gradient(145deg, #dcecff, #8bbcff);
+      box-shadow: 0 28px 70px rgba(49, 130, 246, .22);
+    }
+
+    .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: 88px; font-weight: 900; }
+    .profile-eyebrow { margin: 0 0 12px; color: var(--blue); font-weight: 800; letter-spacing: .12em; }
+    .profile-hero .profile-name { margin: 0 0 46px; font-size: clamp(48px, 7vw, 78px); line-height: 1; letter-spacing: -.045em; }
+    .profile-name small { display: block; margin-top: 16px; color: var(--muted); font-size: .3em; font-weight: 650; letter-spacing: .02em; }
+
+    .profile-facts { margin: 0; border-top: 1px solid var(--line); }
+    .profile-fact { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .profile-fact dt { color: var(--muted); font-size: 14px; font-weight: 700; }
+    .profile-fact dd { margin: 0; font-size: 18px; font-weight: 750; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
+    .profile-tags span { padding: 9px 14px; border-radius: 999px; background: rgba(49,130,246,.12); color: var(--blue); font-weight: 750; }
+
+    @media (max-width: 760px) {
+      .profile-hero { padding: 110px 0 70px; }
+      .profile-hero .profile-layout { grid-template-columns: 1fr; gap: 48px; }
+      .profile-photo-wrap { width: min(72vw, 290px); margin: auto; }
+      .profile-hero .profile-name { font-size: 48px; margin-bottom: 34px; }
+      .profile-fact { grid-template-columns: 92px 1fr; gap: 14px; }
+      .home-section {
+        padding-top: 100px;
+        padding-bottom: 100px;
+      }
+
+      .home-section .grid {
+        gap: 22px;
+      }
+
+      .home-section .title {
+        margin-bottom: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap navin"><a href="index.html" aria-label="홈"
+        style="font-weight:900;font-size:20px;color:var(--text);text-decoration:none">TAEWON.</a>
+      <nav class="links" aria-label="주요 메뉴"><a href="index.html" data-i18n="home">기본정보</a><a href="goals.html"
+          data-i18n="goals">SSAFY 목표</a><a href="career.html" data-i18n="career">커리어</a></nav>
+      <div><button data-theme aria-label="테마 전환">◐</button><button data-lang aria-label="언어 전환">KO/EN</button><button
+          class="mobile-btn" data-menu aria-label="메뉴 열기" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+  <main>
+    <section id="about" class="hero profile-hero section-band">
+      <div class="wrap profile-layout">
+        <div class="profile-photo-wrap">
+          <div class="profile-photo">
+            <div class="profile-fallback" aria-hidden="true">KT</div>
+            <img src="assets/images/profile.jpg" alt="김태원 프로필 사진"
+              onload="this.previousElementSibling.hidden=true"
+              onerror="this.hidden=true">
+          </div>
+        </div>
+        <div class="profile-content">
+          <h1 class="profile-name"><span data-i18n="infoNameValue">김태원</span></h1>
+          <dl class="profile-facts">
+            <div class="profile-fact"><dt data-i18n="infoBirthdayLabel">생년월일</dt><dd>2001. 06. 02.</dd></div>
+            <div class="profile-fact"><dt data-i18n="infoLocationLabel">거주지</dt><dd data-i18n="infoLocationValue">서울 강서구</dd></div>
+            <div class="profile-fact"><dt data-i18n="infoMajorLabel">전공</dt><dd data-i18n="infoMajorValue">컴퓨터공학</dd></div>
+            <div class="profile-fact"><dt>MBTI</dt><dd>ISTJ</dd></div>
+          </dl>
+
+        </div>
+      </div>
+    </section>
+    <!-- home.js의 나머지 렌더링이 중단되지 않도록 제거된 영역의 대상만 숨겨 둡니다. -->
+    <div id="birthInfo" hidden></div>
+    <div id="mbti" hidden></div>
+    <section id="hobby" class="wrap reveal home-section section-band">
+      <h2 class="title" data-i18n="hobbiesTitle">취미</h2>
+      <div id="hobbies" class="grid"></div>
+    </section>
+    <section id="guestbook" class="wrap reveal home-section section-band">
+      <h2 class="title" data-i18n="guestbookTitle">방명록</h2>
+      <form id="guestForm" class="card form">
+        <label><span data-i18n="guestNameLabel">작성자</span>
+          <input name="name" maxlength="30" data-i18n-placeholder="guestNamePlaceholder" placeholder="이름을 입력해 주세요" required>
+        </label>
+        <label><span data-i18n="guestMessageLabel">내용</span>
+          <textarea name="message" maxlength="300" rows="4" data-i18n-placeholder="guestMessagePlaceholder" placeholder="방명록 내용을 입력해 주세요" required></textarea>
+        </label>
+        <button class="primary" type="submit" data-i18n="guestSubmit" style="justify-self:start;min-width:96px">등록</button>
+      </form>
+      <div id="entries" class="entries" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="footer">© 2026 Kim Taewon. Built with HTML, Tailwind CSS and JavaScript.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/explore-pass.js"></script>
+</body>
+
+</html>

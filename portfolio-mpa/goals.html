@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>김태원 | SSAFY 목표</title>
+  <script>try { const t = JSON.parse(localStorage.getItem('theme')); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.classList.add('dark') } catch { }</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/explore-pass.css">
+  <style>
+    /* 소개 영역 없이 타임라인 자체에 충분한 상하 여백을 제공합니다. */
+    .goals-stage {
+      min-height: calc(100vh - 72px);
+      padding-top: 220px;
+      padding-bottom: 180px;
+    }
+
+    .goals-stage .detail {
+      margin-top: 72px;
+    }
+
+    @media (max-width: 760px) {
+      .goals-stage {
+        padding-top: 150px;
+        padding-bottom: 130px;
+      }
+
+      .goals-stage .detail {
+        margin-top: 54px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap navin"><a href="index.html" aria-label="홈"
+        style="font-weight:900;font-size:20px;color:var(--text);text-decoration:none">TAEWON.</a>
+      <nav class="links" aria-label="주요 메뉴"><a href="index.html" data-i18n="home">기본정보</a><a href="goals.html"
+          data-i18n="goals">SSAFY 목표</a><a href="career.html" data-i18n="career">커리어</a></nav>
+      <div><button data-theme aria-label="테마 전환">◐</button><button data-lang aria-label="언어 전환">KO/EN</button><button
+          class="mobile-btn" data-menu aria-label="메뉴 열기" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap reveal goals-stage">
+      <div id="timeline" class="timeline" aria-label="목표 타임라인"></div>
+      <div id="goalDetail" class="detail" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="footer">© 2026 Kim Taewon. Built with HTML, Tailwind CSS and JavaScript.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/explore-pass.js"></script>
+</body>
+
+</html>

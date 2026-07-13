@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>김태원 | 커리어</title>
+  <script>try { const t = JSON.parse(localStorage.getItem('theme')); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.classList.add('dark') } catch { }</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/explore-pass.css">
+  <style>
+    .career-first-section { padding-top: 190px; padding-bottom: 150px; }
+    .career-content-section { padding-top: 150px; padding-bottom: 150px; }
+    .career-first-section .title { margin-bottom: 22px; }
+    .readme-stack { display: grid; gap: 10px; }
+    .readme-category { padding: 0 0 2px; }
+    .readme-category h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tech-badge { display: inline-flex; align-items: center; padding: 9px 13px; border-radius: 3px; color: white; font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .tech-badge.orange { background:#e88700; } .tech-badge.green { background:#58aa38; }
+    .tech-badge.blue { background:#357ca8; } .tech-badge.yellow { background:#e5b900; color:#171717; }
+    .tech-badge.red { background:#e94b35; } .tech-badge.cyan { background:#1682bd; }
+    .tech-badge.sky { background:#248ee4; } .tech-badge.black { background:#202020; }
+    .project-browser { display:grid; grid-template-columns:minmax(230px, .75fr) 1.6fr; gap:32px; align-items:start; }
+    .project-list { display:grid; gap:10px; }
+    .project-tab { width:100%; padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--card); text-align:left; color:var(--text); }
+    .project-tab span { display:block; margin-bottom:7px; color:var(--muted); font-size:12px; font-weight:800; letter-spacing:.08em; }
+    .project-tab strong { font-size:17px; }
+    .project-tab.active { border-color:var(--blue); background:rgba(49,130,246,.1); box-shadow:inset 4px 0 0 var(--blue); }
+    .project-tab.active span,.project-tab.active strong { color:var(--blue); }
+    .project-panel { min-height:340px; padding:38px; border:1px solid var(--line); border-radius:24px; background:var(--card); box-shadow:0 10px 34px rgba(0,0,0,.05); }
+    .project-panel h3 { margin:0 0 14px; font-size:clamp(25px,3vw,34px); }
+    .project-panel .project-summary { margin-bottom:30px; font-size:18px; line-height:1.7; }
+    .project-meta { display:grid; grid-template-columns:110px 1fr; gap:16px; padding:15px 0; border-top:1px solid var(--line); }
+    .project-meta dt { color:var(--muted); font-weight:700; }
+    .project-meta dd { margin:0; }
+    /* 커리어 페이지도 섹션별 은은한 전체 폭 배경으로 구분합니다. */
+    .career-band { background:var(--section-bg); box-shadow:0 0 0 100vmax var(--section-bg); clip-path:inset(0 -100vmax); }
+    #tech-stack { --section-bg:#f7f9fc; }
+    #algorithm { --section-bg:#eef6ff; }
+    #project-section { --section-bg:#f8f6ff; }
+    .dark #tech-stack { --section-bg:#101318; }
+    .dark #algorithm { --section-bg:#121923; }
+    .dark #project-section { --section-bg:#171522; }
+    @media (max-width:760px) { .career-first-section { padding:140px 0 100px; } .career-content-section { padding:100px 0; } .career-first-section .title { margin-bottom:18px; } .readme-stack { gap: 9px; } .project-browser { grid-template-columns:1fr; gap:20px; } .project-list { grid-template-columns:1fr; } .project-panel { min-height:0; padding:26px; } .project-meta { grid-template-columns:1fr; gap:6px; } }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap navin"><a href="index.html" aria-label="홈"
+        style="font-weight:900;font-size:20px;color:var(--text);text-decoration:none">TAEWON.</a>
+      <nav class="links" aria-label="주요 메뉴"><a href="index.html" data-i18n="home">기본정보</a><a href="goals.html"
+          data-i18n="goals">SSAFY 목표</a><a href="career.html" data-i18n="career">커리어</a></nav>
+      <div><button data-theme aria-label="테마 전환">◐</button><button data-lang aria-label="언어 전환">KO/EN</button><button
+          class="mobile-btn" data-menu aria-label="메뉴 열기" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+  <main>
+    <section id="tech-stack" class="wrap reveal career-first-section career-band">
+      <h2 class="title">Tech stack</h2>
+      <div id="skills" class="readme-stack"></div>
+    </section>
+    <section id="algorithm" class="wrap reveal career-content-section career-band">
+      <h2 class="title">Algorithm</h2>
+      <div class="grid">
+        <div class="card"><span class="muted">Language</span>
+          <h3>Java</h3>
+        </div>
+        <div class="card"><span class="muted">Baekjoon</span>
+          <h3>🥇 Gold I</h3>
+        </div>
+        <div class="card"><span class="muted">Platforms</span>
+          <h3>Programmers · SWEA</h3>
+        </div>
+      </div>
+    </section>
+    <section id="project-section" class="wrap reveal career-content-section career-band">
+      <h2 class="title">Projects</h2>
+      <div id="projects" class="project-browser"></div>
+    </section>
+  </main>
+  <footer class="footer">© 2026 Kim Taewon. Built with HTML, Tailwind CSS and JavaScript.</footer>
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="프로젝트 상세">
+    <div class="modal-box"><button data-close style="float:right" data-i18n="close">닫기</button>
+      <div class="content"></div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/stack-readme.js"></script>
+  <script src="js/explore-pass.js"></script>
+</body>
+
+</html>
